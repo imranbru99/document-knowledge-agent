@@ -4,6 +4,8 @@ Team document library. People store a document as a title and pasted text. Savin
 
 There is no embedding provider, no vector database, and no binary file parser. `INDEX_DOC` is the hook for a future vector step: the worker sets `indexedAt` and leaves the chunks alone.
 
+Website: https://imrandev.bd
+
 ## Setup
 
 ```bash
