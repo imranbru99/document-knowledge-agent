@@ -6,6 +6,15 @@ There is no embedding provider, no vector database, and no binary file parser. `
 
 Website: https://imrandev.bd
 
+## Features
+
+- **Chunking.** A blank line starts a new chunk. If a paragraph is longer than about 500 characters, it is split at the last space at or before that length. Each chunk keeps a position, starting at zero. Editing the text replaces the chunks and clears indexedAt.
+- **Scoring.** The query is split into distinct words of two letters or more. A chunk scores one point for each of those words that appears as a whole word in its text. Higher scores rank first. Equal scores keep the earlier position. The answer panel quotes the top chunks and lists the source titles those quotes came from.
+- **The search flag and the queue.** searchEnabled is a setting. When it is off, the search page stops ranking and does not record a query. Admins turn it back on from settings. INDEX_DOC is a job whose payload is a document id. Running the queue, from the admin button or from npm run jobs, sets indexedAt. That stamp is reserved for a future vector step. Keyword search already uses the chunks.
+- **The handbook is in the library.** Search for sick leave, receipts, or password. The answer quotes the chunk and names the source title.
+- **Security policy is waiting on INDEX_DOC.** Keyword search already uses its chunks. Run the pending job to stamp indexedAt.
+- **Titles stay literal.** Keep everyday words in the title. People search for receipt, not reimbursement memorandum.
+
 ## Setup
 
 ```bash
